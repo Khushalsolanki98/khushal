@@ -1,0 +1,420 @@
+export type Category = {
+  slug: string
+  name: string
+  description: string
+}
+
+export type Product = {
+  id: string
+  slug: string
+  name: string
+  brand: string
+  category: string
+  price: number
+  compareAtPrice?: number
+  image: string
+  rating: number
+  reviewCount: number
+  description: string
+  features: string[]
+  inStock: boolean
+  isNew?: boolean
+  isFeatured?: boolean
+  tags?: string[]
+}
+
+export const categories: Category[] = [
+  { slug: "audio", name: "Audio", description: "Headphones, earbuds, and speakers" },
+  { slug: "wearables", name: "Wearables", description: "Smartwatches and fitness trackers" },
+  { slug: "home", name: "Home", description: "Smart home and lifestyle goods" },
+  { slug: "bags", name: "Bags", description: "Backpacks, totes, and travel" },
+  { slug: "lighting", name: "Lighting", description: "Lamps and ambient lighting" },
+  { slug: "accessories", name: "Accessories", description: "Everyday carry essentials" },
+]
+
+const img = (q: string) => `/placeholder.svg?height=800&width=800&query=${encodeURIComponent(q)}`
+
+export const products: Product[] = [
+  {
+    id: "p_001",
+    slug: "aura-pro-headphones",
+    name: "Aura Pro Wireless Headphones",
+    brand: "Nova",
+    category: "audio",
+    price: 299,
+    compareAtPrice: 349,
+    image: img("minimalist matte black wireless over-ear headphones on light gray background, product photography"),
+    rating: 4.7,
+    reviewCount: 1248,
+    description:
+      "Studio-grade sound with 40 hour battery life and adaptive noise cancellation. Designed for long listening sessions without fatigue.",
+    features: ["40h battery life", "Active noise cancellation", "Bluetooth 5.3", "Memory foam cushions"],
+    inStock: true,
+    isFeatured: true,
+    tags: ["wireless", "noise-cancelling"],
+  },
+  {
+    id: "p_002",
+    slug: "ember-earbuds",
+    name: "Ember Earbuds",
+    brand: "Nova",
+    category: "audio",
+    price: 149,
+    image: img("small white wireless earbuds with charging case, minimalist product photography on light background"),
+    rating: 4.5,
+    reviewCount: 842,
+    description: "Compact earbuds with rich bass, transparent mode, and a USB-C charging case rated for 28 hours.",
+    features: ["28h with case", "Transparent mode", "IPX4 water resistant", "USB-C charging"],
+    inStock: true,
+    isNew: true,
+    isFeatured: true,
+  },
+  {
+    id: "p_003",
+    slug: "studio-monitor-speaker",
+    name: "Studio Monitor Speaker",
+    brand: "Sonance",
+    category: "audio",
+    price: 449,
+    image: img("modern wooden bookshelf speaker with fabric grille, product photography on neutral background"),
+    rating: 4.8,
+    reviewCount: 312,
+    description: "Reference-grade near-field monitor with bi-amplified design and balanced inputs.",
+    features: ["Bi-amplified", "XLR & TRS inputs", "Walnut cabinet", "Front-firing port"],
+    inStock: true,
+  },
+  {
+    id: "p_004",
+    slug: "portable-bluetooth-speaker",
+    name: "Drift Portable Speaker",
+    brand: "Nova",
+    category: "audio",
+    price: 89,
+    compareAtPrice: 119,
+    image: img("small cylindrical portable bluetooth speaker in olive green, product photography minimalist"),
+    rating: 4.3,
+    reviewCount: 567,
+    description: "Pocket-sized speaker with 360 degree sound, 16 hour battery, and IP67 waterproofing.",
+    features: ["360° sound", "16h battery", "IP67 waterproof", "USB-C"],
+    inStock: true,
+  },
+  {
+    id: "p_005",
+    slug: "pulse-smartwatch",
+    name: "Pulse Smartwatch",
+    brand: "Nova",
+    category: "wearables",
+    price: 349,
+    image: img("modern minimalist smartwatch with black band and rectangular display, product photography"),
+    rating: 4.6,
+    reviewCount: 923,
+    description: "Health-focused smartwatch with ECG, SpO2, and 7-day battery life on an aerospace-grade aluminum case.",
+    features: ["ECG & SpO2", "7-day battery", "GPS", "50m water resistant"],
+    inStock: true,
+    isFeatured: true,
+    isNew: true,
+  },
+  {
+    id: "p_006",
+    slug: "trek-fitness-band",
+    name: "Trek Fitness Band",
+    brand: "Activa",
+    category: "wearables",
+    price: 99,
+    image: img("slim minimalist fitness tracker band with subtle screen, product photography on light background"),
+    rating: 4.2,
+    reviewCount: 1456,
+    description: "Lightweight tracker with sleep, heart rate, and stress monitoring. 14 day battery.",
+    features: ["14-day battery", "Heart rate", "Sleep tracking", "Stress score"],
+    inStock: true,
+  },
+  {
+    id: "p_007",
+    slug: "horizon-classic-watch",
+    name: "Horizon Classic Hybrid",
+    brand: "Horizon",
+    category: "wearables",
+    price: 229,
+    compareAtPrice: 279,
+    image: img("classic round analog watch with brown leather strap, hybrid smartwatch product photography"),
+    rating: 4.4,
+    reviewCount: 234,
+    description: "Analog hybrid watch with hidden notifications, step tracking, and a 6-month battery.",
+    features: ["6-month battery", "Hidden smart features", "Sapphire crystal", "Italian leather strap"],
+    inStock: true,
+  },
+  {
+    id: "p_008",
+    slug: "kinetic-sport-watch",
+    name: "Kinetic Sport Watch",
+    brand: "Activa",
+    category: "wearables",
+    price: 449,
+    image: img("rugged sports smartwatch with orange accents, outdoor watch product photography"),
+    rating: 4.7,
+    reviewCount: 412,
+    description: "Multi-sport GPS watch built for trail runners with topo maps and 30-day battery.",
+    features: ["Multi-band GPS", "Topo maps", "30-day battery", "Solar charging"],
+    inStock: true,
+  },
+  {
+    id: "p_009",
+    slug: "atlas-aroma-diffuser",
+    name: "Atlas Aroma Diffuser",
+    brand: "Hearth",
+    category: "home",
+    price: 79,
+    image: img("ceramic minimalist aroma diffuser with soft glow, modern home product photography"),
+    rating: 4.5,
+    reviewCount: 678,
+    description: "Ceramic ultrasonic diffuser with eight-hour runtime and ambient warm glow.",
+    features: ["8h runtime", "Ultrasonic", "Auto shut-off", "Ambient light"],
+    inStock: true,
+    isFeatured: true,
+  },
+  {
+    id: "p_010",
+    slug: "loft-air-purifier",
+    name: "Loft Air Purifier",
+    brand: "Hearth",
+    category: "home",
+    price: 249,
+    image: img("cylindrical white modern air purifier with minimal design, home product photography"),
+    rating: 4.6,
+    reviewCount: 489,
+    description: "HEPA-grade purifier for rooms up to 500 sq ft. Quiet operation and smart sensor.",
+    features: ["True HEPA", "500 sq ft coverage", "Auto mode", "Whisper quiet"],
+    inStock: true,
+  },
+  {
+    id: "p_011",
+    slug: "brew-pour-over-kettle",
+    name: "Brew Pour-Over Kettle",
+    brand: "Hearth",
+    category: "home",
+    price: 129,
+    image: img("matte black gooseneck electric kettle with wooden handle, kitchen product photography"),
+    rating: 4.8,
+    reviewCount: 1023,
+    description: "Variable temperature gooseneck kettle for precision pour-over coffee and tea.",
+    features: ["Variable temp control", "Gooseneck spout", "Hold setting", "Wooden handle"],
+    inStock: true,
+    isFeatured: true,
+  },
+  {
+    id: "p_012",
+    slug: "linen-throw-blanket",
+    name: "Linen Throw Blanket",
+    brand: "Hearth",
+    category: "home",
+    price: 89,
+    compareAtPrice: 119,
+    image: img("folded oatmeal colored linen throw blanket on light background, home textile product photography"),
+    rating: 4.5,
+    reviewCount: 287,
+    description: "Stonewashed European linen throw, softer with every wash.",
+    features: ["100% European linen", "Stonewashed", "OEKO-TEX certified", "Machine washable"],
+    inStock: true,
+  },
+  {
+    id: "p_013",
+    slug: "voyager-backpack",
+    name: "Voyager Backpack 22L",
+    brand: "Field",
+    category: "bags",
+    price: 159,
+    image: img("modern minimalist black laptop backpack standing upright, product photography"),
+    rating: 4.7,
+    reviewCount: 891,
+    description: "Daily commuter backpack with padded laptop sleeve and weatherproof recycled fabric.",
+    features: ["16\" laptop sleeve", "Recycled fabric", "Weatherproof", "Lifetime warranty"],
+    inStock: true,
+    isFeatured: true,
+  },
+  {
+    id: "p_014",
+    slug: "transit-tote",
+    name: "Transit Tote",
+    brand: "Field",
+    category: "bags",
+    price: 89,
+    image: img("structured canvas tote bag in sand color, minimalist product photography"),
+    rating: 4.4,
+    reviewCount: 342,
+    description: "Structured everyday tote in waxed canvas with leather handles.",
+    features: ["Waxed canvas", "Leather handles", "Interior zip pocket", "Magnetic closure"],
+    inStock: true,
+  },
+  {
+    id: "p_015",
+    slug: "carry-on-duffel",
+    name: "Carry-On Duffel",
+    brand: "Field",
+    category: "bags",
+    price: 229,
+    compareAtPrice: 279,
+    image: img("travel duffel bag in olive green with leather details, product photography neutral background"),
+    rating: 4.6,
+    reviewCount: 456,
+    description: "Airline-friendly weekend bag with separate shoe compartment and trolley sleeve.",
+    features: ["Carry-on sized", "Shoe compartment", "Trolley sleeve", "Water resistant"],
+    inStock: true,
+  },
+  {
+    id: "p_016",
+    slug: "sling-bag-mini",
+    name: "Sling Bag Mini",
+    brand: "Field",
+    category: "bags",
+    price: 59,
+    image: img("small minimalist crossbody sling bag in black, product photography light background"),
+    rating: 4.3,
+    reviewCount: 678,
+    description: "Compact crossbody for phone, wallet, and essentials.",
+    features: ["Adjustable strap", "RFID pocket", "Water repellent", "Phone fit up to 6.7\""],
+    inStock: true,
+    isNew: true,
+  },
+  {
+    id: "p_017",
+    slug: "lume-table-lamp",
+    name: "Lume Table Lamp",
+    brand: "Glow",
+    category: "lighting",
+    price: 189,
+    image: img("modern minimalist table lamp with paper shade and wooden base, product photography"),
+    rating: 4.6,
+    reviewCount: 234,
+    description: "Sculptural table lamp with washi paper shade and oak base. Warm dimmable LED.",
+    features: ["Washi paper shade", "Solid oak base", "Dimmable LED", "USB-C charging port"],
+    inStock: true,
+    isFeatured: true,
+  },
+  {
+    id: "p_018",
+    slug: "arc-floor-lamp",
+    name: "Arc Floor Lamp",
+    brand: "Glow",
+    category: "lighting",
+    price: 449,
+    image: img("modern arc floor lamp in matte black with marble base, interior product photography"),
+    rating: 4.7,
+    reviewCount: 156,
+    description: "Dramatic arc lamp with marble base and adjustable head for living rooms and reading nooks.",
+    features: ["Marble base", "Adjustable arc", "Dimmable", "E26 bulb included"],
+    inStock: true,
+  },
+  {
+    id: "p_019",
+    slug: "halo-pendant-light",
+    name: "Halo Pendant Light",
+    brand: "Glow",
+    category: "lighting",
+    price: 219,
+    image: img("modern minimalist ring pendant light, ceiling lamp product photography"),
+    rating: 4.5,
+    reviewCount: 198,
+    description: "Minimalist ring pendant with integrated LED. Statement piece for dining or kitchen.",
+    features: ["Integrated LED", "3000K warm white", "Brushed brass finish", "Adjustable cord"],
+    inStock: true,
+  },
+  {
+    id: "p_020",
+    slug: "candle-warmer-lamp",
+    name: "Candle Warmer Lamp",
+    brand: "Hearth",
+    category: "lighting",
+    price: 69,
+    image: img("small candle warmer lamp with warm glow over jar candle, cozy home product photography"),
+    rating: 4.4,
+    reviewCount: 521,
+    description: "Heat-and-light lamp that gently melts candles without a flame.",
+    features: ["Flameless", "Timer", "Dimmable", "Fits standard jar candles"],
+    inStock: true,
+  },
+  {
+    id: "p_021",
+    slug: "leather-card-wallet",
+    name: "Leather Card Wallet",
+    brand: "Field",
+    category: "accessories",
+    price: 59,
+    image: img("minimalist brown leather bifold card wallet, product photography light background"),
+    rating: 4.6,
+    reviewCount: 1102,
+    description: "Slim full-grain leather wallet for cards and folded cash. Ages beautifully.",
+    features: ["Full-grain leather", "RFID blocking", "6 card slots", "Made in Portugal"],
+    inStock: true,
+    isFeatured: true,
+  },
+  {
+    id: "p_022",
+    slug: "everyday-sunglasses",
+    name: "Everyday Sunglasses",
+    brand: "Nova",
+    category: "accessories",
+    price: 129,
+    image: img("classic tortoise shell sunglasses on neutral background, product photography"),
+    rating: 4.5,
+    reviewCount: 423,
+    description: "Acetate frames with polarized lenses and a classic silhouette.",
+    features: ["Polarized lenses", "Italian acetate", "UV400", "Includes case & cloth"],
+    inStock: true,
+  },
+  {
+    id: "p_023",
+    slug: "merino-beanie",
+    name: "Merino Beanie",
+    brand: "Field",
+    category: "accessories",
+    price: 39,
+    image: img("ribbed merino wool beanie in charcoal gray, product photography flat lay"),
+    rating: 4.7,
+    reviewCount: 287,
+    description: "Soft merino wool beanie that doesn't itch. Cuffed for an adjustable fit.",
+    features: ["100% merino wool", "Machine washable", "Cuffed fit", "One size"],
+    inStock: true,
+  },
+  {
+    id: "p_024",
+    slug: "travel-organizer",
+    name: "Travel Organizer Kit",
+    brand: "Field",
+    category: "accessories",
+    price: 49,
+    compareAtPrice: 69,
+    image: img("set of three nylon travel organizer pouches in tan color, product photography flat lay"),
+    rating: 4.4,
+    reviewCount: 198,
+    description: "Three-piece packing organizer set in lightweight ripstop nylon.",
+    features: ["3-piece set", "Ripstop nylon", "Mesh viewing", "Compression zip"],
+    inStock: true,
+    isNew: true,
+  },
+]
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return products.find((p) => p.slug === slug)
+}
+
+export function getProductsByCategory(slug: string): Product[] {
+  return products.filter((p) => p.category === slug)
+}
+
+export function getCategoryBySlug(slug: string): Category | undefined {
+  return categories.find((c) => c.slug === slug)
+}
+
+export function getFeaturedProducts(limit = 8): Product[] {
+  return products.filter((p) => p.isFeatured).slice(0, limit)
+}
+
+export function getNewProducts(limit = 4): Product[] {
+  return products.filter((p) => p.isNew).slice(0, limit)
+}
+
+export function getRelatedProducts(slug: string, limit = 4): Product[] {
+  const current = getProductBySlug(slug)
+  if (!current) return products.slice(0, limit)
+  return products.filter((p) => p.slug !== slug && p.category === current.category).slice(0, limit)
+}
